@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>DECLARE Your 2026 Power Statement • BGA AI</title>
+<title>DECLARE Your 2026 Power Statement</title>
 
 <style>
 :root{
@@ -69,25 +69,9 @@ button{
   font-size:16px;
   font-weight:800;
   cursor:pointer;
-}
-
-.primary{
   background:#000;
   color:#fff !important;
   margin-top:18px;
-}
-
-.actions{
-  display:flex;
-  gap:10px;
-  margin-top:16px;
-  flex-wrap:wrap;
-}
-
-.secondary{
-  background:#f3ede5;
-  color:#000;
-  flex:1;
 }
 
 .output{
@@ -130,6 +114,19 @@ button{
   color:#666;
 }
 
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:16px;
+  flex-wrap:wrap;
+}
+
+.secondary{
+  background:#f3ede5;
+  color:#000;
+  flex:1;
+}
+
 .footer{
   margin-top:16px;
   text-align:center;
@@ -139,9 +136,7 @@ button{
   color:#888;
 }
 
-/* PRINT */
 @media print{
-  body{ background:#fff; padding:0; }
   button, .actions{ display:none !important; }
   .output{ display:block !important; }
 }
@@ -150,7 +145,7 @@ button{
 
 <body>
 <div class="wrap">
-  <div class="card" id="printArea">
+  <div class="card">
 
     <h1>DECLARE Your 2026 Power Statement</h1>
     <p class="sub">
@@ -160,49 +155,49 @@ button{
 
     <label>How do you want to step into 2026?</label>
     <select id="step">
-      <option>Grounded and steady</option>
-      <option>Clear and decisive</option>
-      <option>Open and expansive</option>
-      <option>Confidence and self-trust</option>
-      <option>Bold forward momentum</option>
+      <option>grounded and steady</option>
+      <option>clear and decisive</option>
+      <option>open and expansive</option>
+      <option>confident and self-trusting</option>
+      <option>bold and forward-moving</option>
     </select>
 
     <label>What do you want your presence to create in 2026?</label>
     <select id="impact">
-      <option>Trust</option>
-      <option>Calm</option>
-      <option>Strength</option>
-      <option>Confidence</option>
-      <option>Leadership</option>
-      <option>Peace</option>
-      <option>Integrity</option>
-      <option>Courage</option>
-      <option>Consistency</option>
-      <option>Creativity</option>
-      <option>Influence</option>
+      <option>trust</option>
+      <option>calm</option>
+      <option>strength</option>
+      <option>confidence</option>
+      <option>leadership</option>
+      <option>peace</option>
+      <option>integrity</option>
+      <option>courage</option>
+      <option>consistency</option>
+      <option>creativity</option>
+      <option>influence</option>
     </select>
 
     <label>How do you naturally move through life and decisions?</label>
     <select id="style">
-      <option>With intention and thoughtfulness</option>
-      <option>With drive and determination</option>
-      <option>With patience and consistency</option>
-      <option>With creativity and intuition</option>
+      <option>with intention and thoughtfulness</option>
+      <option>with drive and determination</option>
+      <option>with patience and consistency</option>
+      <option>with creativity and intuition</option>
     </select>
 
-    <button class="primary" onclick="generate()">DECLARE My Power Statement</button>
+    <button onclick="generate()">DECLARE My Power Statement</button>
 
     <div class="output" id="output">
       <div class="powerword" id="word"></div>
       <div class="explain" id="explain"></div>
       <div class="statement" id="statement"></div>
-      <div class="anchor">Let this statement guide how you show up in 2026 with clarity, confidence, and momentum.</div>
 
       <div class="actions">
         <button class="secondary" onclick="copyText()">Copy Statement</button>
         <button class="secondary" onclick="printPDF()">Print / Save PDF</button>
       </div>
 
+      <div class="anchor">Let this statement guide how you show up in 2026.</div>
       <div class="footer">BGA AI Community</div>
     </div>
 
@@ -211,49 +206,52 @@ button{
 
 <script>
 function generate(){
-  const step = document.getElementById("step").value.toLowerCase();
-  const impact = document.getElementById("impact").value.toLowerCase();
-  const style = document.getElementById("style").value.toLowerCase();
+  const step = document.getElementById("step").value;
+  const impact = document.getElementById("impact").value;
+  const style = document.getElementById("style").value;
 
-  const map = {
+  const powerMap = {
     trust:"TRUST", calm:"STEADY", strength:"POWER", confidence:"OWN",
     leadership:"LEAD", peace:"ANCHOR", integrity:"ROOTED", courage:"BOLD",
     consistency:"STEADY", creativity:"EXPAND", influence:"RISE"
   };
 
-  const explain = {
-    TRUST:"A year rooted in self-trust and clear decisions.",
-    STEADY:"A year of calm momentum and grounded growth.",
-    POWER:"A year of strength, conviction, and authority.",
-    OWN:"A year of confidence and ownership.",
-    LEAD:"A year of leadership and presence.",
-    ANCHOR:"A year of stability and alignment.",
-    ROOTED:"A year grounded in integrity.",
-    BOLD:"A year of courage and visibility.",
-    EXPAND:"A year of creativity and expression.",
-    RISE:"A year of influence and elevation."
-  };
+  const openers = [
+    `In 2026, I anchor myself in being ${step}.`,
+    `This year, I choose to move ${step}.`,
+    `As 2026 unfolds, I show up ${step}.`
+  ];
 
-  const pw = map[impact] || "RISE";
+  const middle = [
+    `My presence creates ${impact} wherever I go.`,
+    `People experience ${impact} when I enter a space.`,
+    `${impact.charAt(0).toUpperCase()+impact.slice(1)} becomes part of my impact on others.`
+  ];
 
-  document.getElementById("word").innerText = pw;
-  document.getElementById("explain").innerText = explain[pw];
+  const closer = [
+    `I move through life ${style}, grounded in clarity and purpose.`,
+    `I take action ${style}, trusting my direction.`,
+    `I navigate decisions ${style}, with confidence and intention.`
+  ];
+
+  const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+
+  document.getElementById("word").innerText = powerMap[impact] || "RISE";
+  document.getElementById("explain").innerText =
+    "This word reflects the energy you are intentionally bringing into 2026.";
+
   document.getElementById("statement").innerText =
-`In 2026, I step into ${step}.
-My presence creates ${impact}.
-I move ${style}, with clarity, confidence, and purpose.`;
+`${pick(openers)}
+${pick(middle)}
+${pick(closer)}`;
 
   document.getElementById("output").style.display = "block";
 }
 
-function printPDF(){
-  window.print();
-}
+function printPDF(){ window.print(); }
 
 function copyText(){
-  const text =
-document.getElementById("statement").innerText + "\n\nBGA AI Community";
-  navigator.clipboard.writeText(text);
+  navigator.clipboard.writeText(document.getElementById("statement").innerText);
 }
 </script>
 </body>
